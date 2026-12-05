@@ -1,4 +1,6 @@
 # Math Visualization Portfolio
+Erin Plaster
+12-04-2026
 
 This graduate coursework portfolio uses R, Quarto, and GeoGebra to explore how grouping, decision thresholds, and modeling choices affect conclusions drawn from synthetic education data.
 
