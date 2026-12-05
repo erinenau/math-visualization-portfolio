@@ -1,0 +1,223 @@
+---
+title: "What Can Pass Data Tell Us?"
+author: Erin Plaster
+format: 
+  pdf:
+    documentclass: article
+    toc: true
+    geometry:
+     - margin=1.25in
+execute: 
+  echo: false
+  warning: false
+  message: false
+---
+\newpage
+
+## Statistical Question  
+
+How do grouping, decision thresholds, and modeling choices affect conclusions about student performance in these course examples, and which findings hold up when I check sensitivity and reproducibility?
+
+## Course Badges  
+
+### Statistical Reasoning for Data Visualization
+![Statistical Reasoning for Data Visualization badge](data-viz-badge.png){width=25%}
+
+I learned to show course-level and pooled rates together so readers can see how the course mix affects a campus comparison.  
+
+
+### GeoGebra
+![GeoGebra badge](q-bot-geogebra-badge.png){width=25%}
+
+I used a slider to show how changing a decision threshold can change the classification of a fixed pass rate.  
+
+
+### R
+![R badge](q-bot-r-badge.png){width=25%}
+
+I used R to calculate pass rates, estimate a retake pass probability, compare priors, and check the fitted model.  
+
+
+## Data and Methods  
+
+The campus data are synthetic. Each row represents one campus-course group, and I calculate its pass rate by dividing the number who passed by the number tested. The GeoGebra applet uses a separate example with a fixed 76% pass rate and an adjustable target. For the Bayesian analysis, one case is one synthetic retake attempt recorded as pass or fail. I use 14 passes in 20 attempts to estimate the pass probability and examine how it changes under different priors. The Module 14 example uses a separate synthetic dataset with one score per row. I use it to compare how different summaries respond to changing one high score.
+
+
+## Module 7 - Dashboard and metric evidence (DV13) {#sec-dv13}  
+
+
+### Campus Pass-Rate Review
+
+**Purpose:** Help academic-support staff identify campus–course groups for further review. Each row represents all tested students in one campus–course group. These are synthetic teaching data; no reporting period is specified.
+
+**Metric:** Pass rate = number who passed divided by number tested. All supplied counts are retained without additional exclusions.
+
+| Campus | Course | Passed / tested | Pass rate | Review status |
+|---|---|---:|---:|---|
+| Riverbend | Standard | 18 / 20 | 90% | Meets target |
+| Riverbend | Advanced | 48 / 80 | 60% | Further review |
+| Lakeview | Standard | 72 / 90 | 80% | Meets target |
+| Lakeview | Advanced | 4 / 10 | 40% | Further review |
+| Hillcrest | Standard | Suppressed | Suppressed | Withheld |
+| Hillcrest | Advanced | Suppressed | Suppressed | Withheld |
+
+**Decision rule:** The illustrative rule flags groups with pass rates below 75% for further review. Suppressed results remain unclassified. Meeting the target does not establish that support is unnecessary.
+
+**Reporting rule:** Results based on fewer than five tested students are suppressed. Suppression withholds the displayed result without deleting the underlying observations. Suppressed does not mean zero.
+
+**Dashboard note:** The five-student suppression rule and 75% review target are illustrative teaching choices. Suppression does not guarantee privacy or statistical precision. Actual support decisions should follow campus policy and further investigation.
+
+**Follow-up action:** Academic-support staff would review flagged groups’ course outcomes with instructors and investigate whether additional tutoring or other support is appropriate before allocating resources.
+
+### Supporting R verification
+This output shows how I verified the pass rates using synthetic teaching data.
+```{r}
+# Module 7 — R Lab A: subgroups, pooling and the reversal (DV13)
+# A fixed synthetic teaching fixture, not collected observations.
+# Separate from the dashboard starter; names are reused, not its counts.
+# Riverbend beats Lakeview in BOTH
+# course levels and still loses once the levels are pooled.
+detail <- data.frame(
+  campus = rep(c("Riverbend", "Lakeview", "Hillcrest"), each = 2),
+  course = rep(c("Standard", "Advanced"), times = 3),
+  passed = c(18, 48, 72, 4, 2, 1),
+  tested = c(20, 80, 90, 10, 3, 2)
+)
+detail$rate <- round(detail$passed / detail$tested, 3)
+print(subset(detail, campus != "Hillcrest"))
+
+pooled <- aggregate(cbind(passed, tested) ~ campus, detail, sum)
+pooled$rate <- round(pooled$passed / pooled$tested, 3)
+print(subset(pooled, campus != "Hillcrest"))
+
+cat("Riverbend beats Lakeview within Standard:", detail$rate[1] > detail$rate[3], "\n")
+cat("Riverbend beats Lakeview within Advanced:", detail$rate[2] > detail$rate[4], "\n")
+cat("Lakeview wins once pooled:              ",
+    pooled$rate[pooled$campus == "Lakeview"] > pooled$rate[pooled$campus == "Riverbend"], "\n")
+
+# Write the interpretation: which ordering your dashboard reports, and why a
+# reader must be told that a pooled rate hides a level-by-level reversal.
+```
+
+
+**Interpretation:** Riverbend has higher observed pass rates within both Standard (90% versus 80%) and Advanced (60% versus 40%). After pooling, Lakeview leads with 76%, compared with Riverbend’s 66%. Riverbend has 80% of its tested students in Advanced, compared with Lakeview’s 10%, so the course levels receive different weights. The dashboard emphasizes course-level comparisons and treats pooled rates as a labeled summary. These synthetic results demonstrate Simpson’s paradox and do not establish differences in teaching effectiveness.
+
+## Module 13 - Pooled and Standardized Pass Rates  
+
+In Module 13, I identified the different proportions of Standard and Advanced students as the reason the pooled program rates can be misleading for comparison. A pooled rate uses each program's own course mix. A standardized pass rate uses the same course weights for both programs. This addresses the issue illustrated by the Riverbend-Lakeview reversal: the comparison can depend on how the course-level rates are weighted.
+
+### Display design and decision-rule prototype
+
+The accompanying GeoGebra applet demonstrates one control: a target slider. It uses a separate fixed example—a 76% pass rate with a supplied 95% Wilson interval of 72.9%–78.7%—rather than the campus–course data above. The observed rate meets the target when it is at least as large as the target. Moving the slider changes the classification while the measured rate and interval stay fixed.
+
+After reviewing the table, staff could consult this separate example to understand how changing a target changes a decision without changing performance. The slider does not set the campus table’s target or update its results. The table uses the illustrative 75% rule, and suppressed results remain unclassified. 
+
+
+![GeoGebra target slider showing a 76% pass rate below the selected 81% target](PassRateTargetModel_2.png){width=85% fig-align="center"}
+
+The link for the GeoGebra applet is: https://www.geogebra.org/m/dxzq6sbc .  
+
+## Module 8 - Clean-Run Verification (DV15)  
+
+I restarted R and rendered my earlier report without manually running its chunks first. The report regenerated successfully, and selected results matched the earlier output, including the pooled rates of 76% for Lakeview and 66% for Riverbend. This check shows that I could regenerate those results in my recorded environment. An independent rerun would test whether they also regenerate on another computer.
+
+## Module 9 - Bayesian Model Criticism Defense (DV17)  
+
+
+### Bayesian question, parameter, and observational unit  
+
+
+For students in the synthetic exam retake group, what is the probability of passing, given 14 passes in 20 attempts and a Beta(2,2) prior? The parameter p is the cohort’s pass probability. One observational unit is one student retake attempt which is classified as pass or fail. The binomial model assumes attempts are independent and have the same underlying pass probability.  
+
+
+### R Lab Verification  
+
+**Prediction:** I expect the posterior mean to be about 0.667, slightly below the observed proportion of 0.70, because the prior is centered at 0.500. I expect the number of passes in 20 replicated attempts to center around 13 or 14.
+
+```{r}
+# Synthetic retake-cohort fixture: source is this script; no external retrieval.
+# The parameter is the pass probability for a student from this cohort.
+alpha <- 2
+beta <- 2
+success <- 14
+trials <- 20
+cat("Posterior mean under Beta(20,20) prior:",
+    round((20 + success) / (40 + trials), 3), "\n")
+
+post_a <- alpha + success
+post_b <- beta + trials - success
+cat("Posterior: Beta(", post_a, ",", post_b, ")\n")
+cat("Posterior mean:", round(post_a / (post_a + post_b), 3), "\n")
+print(round(qbeta(c(0.025, 0.5, 0.975), post_a, post_b), 3))
+
+set.seed(917)
+# The following predictive counts and tail proportion are Monte Carlo estimates.
+# In-sample predictive tail areas are not generally calibrated classical p-values.
+p_draw <- rbeta(2000, post_a, post_b)
+y_rep <- rbinom(2000, size = trials, prob = p_draw)
+
+```
+\newpage 
+**Interpretation:** With 14 passes in 20 attempts and a Beta(2,2) prior, the posterior was Beta(16,8). The posterior mean was 0.667, and the 95% credible interval was 0.471-0.836. Conditional on the model, prior, and observed data, the posterior assigns 95% probability to the pass probability lying within this interval. 
+
+
+### Prior Sensitivity Analysis
+
+```{r}
+# Prior-sensitivity check using Beta(1, 1)
+sens_a <- 1 + success
+sens_b <- 1 + trials - success
+
+cat("Sensitivity posterior: Beta(", sens_a, ",", sens_b, ")\n")
+cat("Sensitivity posterior mean:",
+    round(sens_a / (sens_a + sens_b), 3), "\n")
+print(round(qbeta(c(0.025, 0.5, 0.975), sens_a, sens_b), 3))
+```
+**Interpretation:** With the same 14 passes in 20 attempts, the posterior mean was 0.682 under the Beta(1,1) prior, 0.667 under the Beta(2,2) prior, and 0.567 under the Beta(20,20) prior. The stronger Beta(20,20) prior put more weight on 0.500, pulling the posterior mean closer to that value.
+
+
+### Posterior Predictive Check  
+```{r}
+#| echo: false
+#| fig-cap: "The dashed line marks the observed count of 14 passes."
+#| fig-height: 3.5
+
+hist(
+  y_rep,
+  breaks = seq(-0.5, trials + 0.5, by = 1),
+  xlab = "Passes in 20 replicated attempts",
+  ylab = "Number of replications",
+  main = "Posterior predictive distribution of pass counts",
+  col = "#93B8D1",
+  border = "white"
+)
+abline(v = success, col = "#9B2929", lty = 2, lwd = 2)
+```
+The middle 95% of replicated pass counts ranged from 7 to 18, and approximately 49.5% of the replicated counts were at least 14. The observed count of 14 was compatible with the fitted model on this check. I used the same 20 attempts to fit and check the model. Evaluating prediction would require new attempts from a comparable cohort.  
+
+\newpage
+
+## Module 14 — Reproducibility and Sensitivity in R
+
+The two bootstrap runs matched when I reset seed 2026 in browser R. In a separate sensitivity check, I replaced the high score of 140 with 94 and compared three summaries before and after replacement.  
+
+
+| Summary | Original scores | With 140 replaced by 94 |
+|---|---:|---:|
+| Mean | 85.91 | 81.73 |
+| Median | 81.00 | 81.00 |
+| 10% trimmed mean | 81.89 | 81.89 |  
+
+
+The mean fell by about 4.18 points while the median and trimmed mean stayed the same. The matching bootstrap runs show repeatability in the recorded environment. The score replacement shows that the ordinary mean was sensitive to the high score in this dataset.
+
+
+## Conclusion and Limitations  
+
+Across these examples, course weights changed the campus comparison, the GeoGebra target changed how a fixed rate was classified, and changing the prior shifted the estimated retake pass probability. The clean-run checks showed that selected results regenerated in the recorded environments. The Module 14 score check showed that a repeatable analysis can still be sensitive to the choice of summary. To compare actual campuses, I would want observed data and a common course mix for comparing their rates.  To evaluate the Bayesian model's predictive performance, I would need new attempts from a comparable cohort. To check reproduction on a second computer, I would need an independent rerun and a comparison of outputs.
+
+## AI Use and Verification
+
+I used ChatGPT (OpenAI) to help organize the portfolio and improve artifact descriptions. In the original dashboard analysis, AI suggested using about 190 tested students for Lakeview. I checked the supplied R data and confirmed that 90 Standard students and 10 Advanced students were tested. I rejected the suggested denominator and used 100. I checked the Bayesian results against my original R output. The final wording and analytical decisions were reviewed and approved by the author.  
+
+OpenAI. (2026). ChatGPT [Large language model]. https://chatgpt.com/
