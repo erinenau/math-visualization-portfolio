@@ -2,7 +2,7 @@
 
 This graduate coursework portfolio uses R, Quarto, and GeoGebra to explore how grouping, decision thresholds, and modeling choices affect conclusions drawn from synthetic education data.
 
-- [Read the full portfolio (PDF)](https://github.com/erinenau/math-visualization-portfolio/blob/main/Project6-R-Quarto.pdf)
+- [Read the full portfolio (PDF)](https://github.com/erinenau/math-visualization-portfolio/blob/main/Project6-R-Quarto-1.pdf)
 
 ## Interactive GeoGebra Applets
 
