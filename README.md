@@ -10,7 +10,6 @@ This graduate coursework portfolio uses R, Quarto, and GeoGebra to explore how g
 - [Hexagon Rotations, Orders, and Generators](https://www.geogebra.org/m/vesb6mza) — Explore the rotations of a regular hexagon, count how many times each rotation must be applied to return to the starting position, and identify which rotations generate the full rotation group.
 
 ## Badges Earned 
-![Data Visualization & Analytical Reasoning](main/data-viz-badge.png)
 - [Data Visualization & Analytical Reasoning](https://github.com/erinenau/math-visualization-portfolio/blob/main/data-viz-badge.png)
 - [GeoGebra Interactive Sketches](https://github.com/erinenau/math-visualization-portfolio/blob/main/q-bot-geogebra-badge.png)
 - [R for Data Visualization Verification](https://github.com/erinenau/math-visualization-portfolio/blob/main/q-bot-r-badge.png)
