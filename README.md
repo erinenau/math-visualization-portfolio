@@ -18,7 +18,7 @@ This graduate coursework portfolio uses R, Quarto, and GeoGebra to explore how g
 
 ## Course Badges
 
-<img src="./q-bot-analytical-reasoning-badge.svg" alt="Data Visualization and Analytical Reasoning badge" width="130"> <img src="./q-bot-geogebra-badge.png" alt="GeoGebra Interactive Sketches badge" width="130"> <img src="./q-bot-r-badge.png" alt="R for Data Visualization Verification badge" width="130">
+<img src="./q-bot-analytical-reasoning-badge.png" alt="Data Visualization and Analytical Reasoning badge" width="130"> <img src="./q-bot-geogebra-badge.png" alt="GeoGebra Interactive Sketches badge" width="130"> <img src="./q-bot-r-badge.png" alt="R for Data Visualization Verification badge" width="130">
 
 ## Source files
 
