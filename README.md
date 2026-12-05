@@ -7,7 +7,7 @@ This graduate coursework portfolio uses R, Quarto, and GeoGebra to explore how g
 ## Interactive GeoGebra Applets
 
 - [Pass-Rate Decision Threshold](https://www.geogebra.org/m/dxzq6sbc) — Adjust the target and see how it changes the classification of a fixed 76% pass rate.
-- [Hexagon Rotations, Orders, and Generators](PASTE_YOUR_GEOGEBRA_LINK_HERE) — Explore the rotations of a regular hexagon, count how many times each rotation must be applied to return to the starting position, and identify which rotations generate the full rotation group.
+- [Hexagon Rotations, Orders, and Generators](https://www.geogebra.org/m/vesb6mza) — Explore the rotations of a regular hexagon, count how many times each rotation must be applied to return to the starting position, and identify which rotations generate the full rotation group.
 
 ## Project highlights
 
