@@ -1,4 +1,4 @@
-# math-visualization-portfolio
+# Math Visualization Portfolio
 
 This graduate coursework portfolio uses R, Quarto, and GeoGebra to explore how grouping, decision thresholds, and modeling choices affect conclusions drawn from synthetic education data.
 
