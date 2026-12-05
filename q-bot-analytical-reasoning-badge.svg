@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" role="img" aria-labelledby="title desc">
+<title id="title">QuantegyAI Data Visualization and Analytical Reasoning Verified Skills Badge</title>
+<desc id="desc">Cyan and silver academic shield featuring Q-Bot and data charts, with no laurel leaves</desc>
+<defs>
+<linearGradient id="metal" x2="1" y2="1"><stop stop-color="#f6fbff"/><stop offset=".42" stop-color="#758ca2"/><stop offset=".62" stop-color="#f3fbff"/><stop offset="1" stop-color="#65829a"/></linearGradient>
+<linearGradient id="navy" x2=".1" y2="1"><stop stop-color="#092640"/><stop offset="1" stop-color="#051225"/></linearGradient>
+<linearGradient id="cyan" x2="1" y2="1"><stop stop-color="#8af7ff"/><stop offset=".5" stop-color="#00bed7"/><stop offset="1" stop-color="#028eae"/></linearGradient>
+<filter id="glow"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="900" height="900" fill="#06172b"/>
+<path d="M170 50H730L849 180V615L729 810 450 875 171 810 51 615V180Z" fill="url(#metal)"/>
+<path d="M177 65H723L834 187V609L718 795 450 858 182 795 66 609V187Z" fill="url(#navy)" stroke="#00c9e6" stroke-width="10"/>
+<path d="M183 90H717L807 192V597L699 771 450 830 201 771 93 597V192Z" fill="none" stroke="#43f3ff" stroke-opacity=".55" stroke-width="3"/>
+<g transform="translate(137 139)">
+<path d="M75 44V23" stroke="url(#metal)" stroke-width="9"/><circle cx="75" cy="15" r="13" fill="url(#metal)" stroke="#1fdaf4" stroke-width="3"/>
+<rect x="7" y="50" width="138" height="122" rx="44" fill="url(#metal)" stroke="#72ecfa" stroke-width="4"/>
+<rect x="21" y="65" width="110" height="77" rx="31" fill="#06192e" stroke="#4bcfe6" stroke-width="3"/>
+<path d="M44 107q13-22 25 0m16 0q13-22 25 0" fill="none" stroke="#54edfa" stroke-width="6" stroke-linecap="round"/>
+<rect x="24" y="171" width="104" height="104" rx="34" fill="url(#metal)" stroke="#42d8ed" stroke-width="4"/>
+<circle cx="76" cy="218" r="33" fill="#06283b" stroke="#25d6e6" stroke-width="5"/>
+<text x="76" y="236" font-size="52" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" fill="#78f6ff">Q</text>
+<path d="M15 202l-35 15-10-23 28-27" fill="url(#metal)" stroke="#37e8f6" stroke-width="3"/>
+<circle cx="-29" cy="174" r="20" fill="url(#metal)" stroke="#4de7fa" stroke-width="3"/>
+</g>
+<g fill="none" stroke="#3decfa" stroke-width="4" filter="url(#glow)">
+<rect x="422" y="173" width="151" height="100" rx="8" stroke-opacity=".55"/>
+<path d="M440 252v-25h20v25m12 0v-43h20v43m12 0v-57h20v57m12 0v-70h20v70" stroke-width="10"/>
+<rect x="600" y="173" width="179" height="100" rx="8" stroke-opacity=".55"/>
+<polyline points="618,242 644,225 668,231 697,195 722,213 751,187 764,193"/>
+<rect x="422" y="292" width="152" height="111" rx="8" stroke-opacity=".55"/>
+<circle cx="497" cy="347" r="35" stroke-width="20" stroke-dasharray="83 140" transform="rotate(-90 497 347)"/>
+<rect x="599" y="292" width="180" height="111" rx="8" stroke-opacity=".55"/>
+<path d="M614 385l154-76" stroke-width="2"/>
+<g fill="#6af1ff" stroke="none"><circle cx="622" cy="376" r="5"/><circle cx="647" cy="358" r="5"/><circle cx="657" cy="381" r="4"/><circle cx="685" cy="349" r="5"/><circle cx="710" cy="345" r="6"/><circle cx="738" cy="314" r="4"/><circle cx="746" cy="343" r="5"/></g>
+</g>
+<path d="M107 452H793L816 485V627L790 653H110L84 627V485Z" fill="#06162c" stroke="url(#metal)" stroke-width="10"/>
+<path d="M109 467H791L801 485V622L787 636H113L99 622V485Z" fill="none" stroke="url(#cyan)" stroke-width="4"/>
+<text x="450" y="522" text-anchor="middle" font-size="49" font-family="Arial,Helvetica,sans-serif" font-weight="800" fill="#f5fbff">Data Visualization &amp;</text>
+<text x="450" y="583" text-anchor="middle" font-size="49" font-family="Arial,Helvetica,sans-serif" font-weight="800" fill="#f5fbff">Analytical Reasoning</text>
+<rect x="261" y="608" width="378" height="61" rx="20" fill="url(#metal)" stroke="#8fefff" stroke-width="4"/>
+<text x="450" y="648" text-anchor="middle" font-size="30" font-family="Arial,Helvetica,sans-serif" font-weight="700" fill="#082138">Verified Skills Badge</text>
+<text x="450" y="700" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#eafaff">Statistical Thinking  •  Visual Interpretation  •  Ethical Reasoning</text>
+<rect x="247" y="727" width="406" height="82" rx="32" fill="#062e43" stroke="url(#metal)" stroke-width="9"/>
+<rect x="260" y="740" width="380" height="56" rx="23" fill="none" stroke="#2ee2f3" stroke-width="4"/>
+<text x="450" y="786" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="48" fill="#f8fcff">QuantegyAI</text>
+<circle cx="450" cy="86" r="50" fill="url(#metal)" stroke="#30d3ee" stroke-width="5"/>
+<circle cx="450" cy="86" r="35" fill="#073047" stroke="#50e8ef" stroke-width="4"/>
+<path d="M429 86l15 14 29-30" fill="none" stroke="#72ffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
