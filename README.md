@@ -9,17 +9,16 @@ This graduate coursework portfolio uses R, Quarto, and GeoGebra to explore how g
 - [Pass-Rate Decision Threshold](https://www.geogebra.org/m/dxzq6sbc) — Adjust the target and see how it changes the classification of a fixed 76% pass rate.
 - [Hexagon Rotations, Orders, and Generators](https://www.geogebra.org/m/vesb6mza) — Explore the rotations of a regular hexagon, count how many times each rotation must be applied to return to the starting position, and identify which rotations generate the full rotation group.
 
-## Badges Earned 
-- [Data Visualization & Analytical Reasoning](https://github.com/erinenau/math-visualization-portfolio/blob/main/data-viz-badge.png)
-- [GeoGebra Interactive Sketches](https://github.com/erinenau/math-visualization-portfolio/blob/main/q-bot-geogebra-badge.png)
-- [R for Data Visualization Verification](https://github.com/erinenau/math-visualization-portfolio/blob/main/q-bot-r-badge.png)
-
 ## Project highlights
 
 - **Campus pass rates.** Riverbend had higher pass rates in both Standard and Advanced courses, but Lakeview led after pooling the results, 76% to 66%. The report explains how different course mixes produced this reversal and how standardization provides a common basis for comparison.
 - **Interactive decision threshold.** The GeoGebra applet lets readers change the target and see how it affects the classification of a fixed 76% pass rate.
 - **Bayesian model checks.** The R analysis estimates a retake pass probability, compares the results under different priors, and uses a posterior predictive check to see whether the observed pass count is consistent with the fitted model.
 - **Reproducibility and sensitivity.** The report documents a clean rerun, checks whether bootstrap results repeat with the same seed, and compares how the mean, median, and trimmed mean respond to replacing a high score.
+
+## Course Badges
+
+<img src="./q-bot-analytical-reasoning-badge.svg" alt="Data Visualization and Analytical Reasoning badge" width="130"> <img src="./q-bot-geogebra-badge.png" alt="GeoGebra Interactive Sketches badge" width="130"> <img src="./q-bot-r-badge.png" alt="R for Data Visualization Verification badge" width="130">
 
 ## Source files
 
