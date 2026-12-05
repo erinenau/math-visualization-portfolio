@@ -3,7 +3,11 @@
 This graduate coursework portfolio uses R, Quarto, and GeoGebra to explore how grouping, decision thresholds, and modeling choices affect conclusions drawn from synthetic education data.
 
 - [Read the full portfolio (PDF)](project6-R-Quarto.pdf)
-- [Try the interactive GeoGebra applet](https://www.geogebra.org/m/dxzq6sbc)
+
+## Interactive GeoGebra Applets
+
+- [Pass-Rate Decision Threshold](https://www.geogebra.org/m/dxzq6sbc) — Adjust the target and see how it changes the classification of a fixed 76% pass rate.
+- [Hexagon Rotations, Orders, and Generators](PASTE_YOUR_GEOGEBRA_LINK_HERE) — Explore the rotations of a regular hexagon, count how many times each rotation must be applied to return to the starting position, and identify which rotations generate the full rotation group.
 
 ## Project highlights
 
