@@ -21,7 +21,7 @@ How do grouping, decision thresholds, and modeling choices affect conclusions ab
 ## Course Badges  
 
 ### Statistical Reasoning for Data Visualization
-![Statistical Reasoning for Data Visualization badge](data-viz-badge.png){width=25%}
+![Statistical Reasoning for Data Visualization badge](q-bot-analytical-reasoning-badge.png){width=25%}
 
 I learned to show course-level and pooled rates together so readers can see how the course mix affects a campus comparison.  
 
